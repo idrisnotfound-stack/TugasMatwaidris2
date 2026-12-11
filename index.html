@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Dasar Laut – Trigonometri Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#03111a;--deep:#0a2533;--panel:#0e3144;--teal:#2fe0cf;--orange:#ff8a2b;--text:#d9f2ef;--muted:#86adb1;--red:#ff5252}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);color:var(--text);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,h3{font-family:"Exo 2",system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+h2{font-size:1.9rem;color:var(--teal)}h3{font-size:1.15rem}
+header{padding:56px 20px 70px;text-align:center;background:radial-gradient(ellipse at 50% 0,#0f6577,var(--abyss) 70%)}
+header h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+header p{max-width:560px;margin:0 auto 1.3em;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:rgba(3,17,26,.95);border-bottom:1px solid #15475c;display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;padding:8px}
+nav a{color:var(--text);text-decoration:none;font:600 1rem "Exo 2",sans-serif;padding:4px 8px;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--orange);outline:none}
+main{max-width:880px;margin:0 auto;padding:0 16px 60px}
+section{padding-top:52px}
+.panel{background:var(--panel);border-left:4px solid var(--teal);padding:16px 20px;margin:0 0 16px;border-radius:3px}
+.panel.o{border-color:var(--orange)}
+.panel p{margin:.4em 0}
+.f{background:var(--deep);padding:8px 14px;border-radius:3px;margin:8px 0;overflow-x:auto;font-size:1.05rem}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;margin:8px 0;min-width:420px}
+table.t th,table.t td{border:1px solid #26627a;padding:5px 12px;text-align:center}
+table.t th{background:var(--deep);color:var(--teal)}
+svg.tri{max-width:260px;width:100%;display:block;margin:6px auto}
+.btn{background:var(--orange);color:#1a0d00;border:0;padding:11px 24px;font:800 1rem "Exo 2",sans-serif;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-block}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--teal)}
+.btn.alt{background:#26627a;color:var(--text)}
+/* game */
+#gw{background:var(--deep);border:1px solid #15475c;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none}
+#hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 12px;font-size:.9rem;color:var(--muted)}
+#hh{display:flex;gap:4px}#hh i{width:16px;height:9px;border-radius:2px;background:#26414d}#hh i.on{background:var(--teal)}
+#bw{flex:1;min-width:140px;display:flex;align-items:center;gap:8px}
+#bb{flex:1;height:10px;background:#26414d;border-radius:5px;overflow:hidden}#bf{height:100%;width:100%;background:var(--red);transition:width .4s}
+canvas{display:block;width:100%;height:auto;background:#020b12;touch-action:none}
+#dock{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;touch-action:none}
+#dock p{margin:0;font-size:.9rem;color:var(--muted);max-width:360px}
+#jb{position:relative;width:132px;height:132px;border-radius:50%;background:rgba(47,224,207,.1);border:2px solid var(--teal);touch-action:none;flex:none}
+#jk{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--teal);opacity:.85}
+#m{position:fixed;inset:0;z-index:20;background:rgba(2,8,14,.9);display:none;align-items:center;justify-content:center;padding:12px}
+#m.on{display:flex}
+#mp{background:var(--panel);border:2px solid var(--teal);border-radius:6px;max-width:580px;width:100%;max-height:94vh;overflow:auto;padding:18px 20px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--deep);color:var(--text);border:2px solid #26627a;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;border-radius:3px}
+.opt b{color:var(--orange);font-family:"Exo 2",sans-serif;min-width:1.2em}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--teal);outline:none}
+.opt.good{border-color:#4ade80;background:#0f3d28}.opt.bad{border-color:var(--red);background:#4a1b1b}
+.fb{margin-top:10px;padding:10px 14px;background:var(--deep);border-left:4px solid var(--muted)}
+.fb.good{border-color:#4ade80}.fb.bad{border-color:var(--red)}
+.big{font:800 2.8rem "Exo 2",sans-serif;color:var(--orange);margin:0}
+label{display:block;margin:14px 0 4px;font-weight:600}
+textarea,input[type=text]{width:100%;background:var(--deep);color:var(--text);border:2px solid #26627a;padding:10px;font:inherit;border-radius:3px}
+textarea{min-height:80px}textarea:focus,input:focus{border-color:var(--teal);outline:none}
+.sc{display:flex;gap:14px;flex-wrap:wrap}.sc label{display:inline-flex;gap:6px;margin:4px 0;font-weight:400}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bf{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Misi Dasar Laut</h1>
+  <p>Pod pelarianmu rusak, dan Reaper Leviathan mengincarmu. Hanya perhitungan trigonometri yang tepat yang bisa mengusirnya.</p>
+  <a class="btn" href="#tujuan">Mulai misi</a>
+</header>
+<nav><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#latihan">Latihan</a><a href="#refleksi">Refleksi</a></nav>
+<main>
+
+<section id="tujuan">
+  <h2>Tujuan Pembelajaran</h2>
+  <div class="panel">
+    <p>Setelah remedial ini, kamu mampu:</p>
+    <ol>
+      <li>Menentukan sin, cos, dan tan pada segitiga siku-siku.</li>
+      <li>Menentukan nilai perbandingan trigonometri sudut istimewa (0°, 30°, 45°, 60°, 90°).</li>
+      <li>Mengubah satuan sudut antara derajat dan radian.</li>
+      <li>Menentukan tanda nilai trigonometri pada setiap kuadran dan memakai identitas dasar.</li>
+      <li>Menggunakan aturan sinus dan aturan kosinus, serta sudut elevasi, untuk menyelesaikan masalah.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="materi">
+  <h2>Materi</h2>
+
+  <h3>1. Perbandingan trigonometri</h3>
+  <div class="panel">
+    <svg class="tri" viewBox="0 0 240 160" role="img" aria-label="Segitiga siku-siku dengan sisi depan, samping, dan miring">
+      <path d="M20 135H200V25Z" fill="none" stroke="#2fe0cf" stroke-width="3"/>
+      <path d="M188 135v-12h12" fill="none" stroke="#ff8a2b" stroke-width="2"/>
+      <path d="M52 135a32 32 0 0 0-8-18" fill="none" stroke="#ff8a2b" stroke-width="2"/>
+      <g fill="#d9f2ef" font-size="13"><text x="40" y="128">θ</text><text x="88" y="152">samping</text><text x="206" y="86">depan</text><text x="78" y="72" transform="rotate(-31 100 80)">miring</text></g>
+    </svg>
+    <p>Untuk sudut θ pada segitiga siku-siku, ingat <b>SOH–CAH–TOA</b>:</p>
+    <div class="f">sin θ = depan / miring &nbsp;·&nbsp; cos θ = samping / miring &nbsp;·&nbsp; tan θ = depan / samping</div>
+    <p>Contoh: depan = 3, samping = 4, miring = 5, maka sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.</p>
+  </div>
+
+  <h3>2. Nilai sudut istimewa</h3>
+  <div class="panel"><div class="tw">
+    <table class="t"><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+    <tr><th>sin</th><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+    <tr><th>cos</th><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+    <tr><th>tan</th><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>tak terdefinisi</td></tr></table>
+  </div><p>Tips: nilai sin naik dari 0 ke 1, nilai cos turun dari 1 ke 0.</p></div>
+
+  <h3>3. Derajat dan radian</h3>
+  <div class="panel o">
+    <div class="f">180° = π rad &nbsp; sehingga &nbsp; derajat × π/180 = radian</div>
+    <p>Contoh: 135° = 135 × π/180 = 3π/4 rad.</p>
+  </div>
+
+  <h3>4. Kuadran dan sudut berelasi</h3>
+  <div class="panel">
+    <div class="tw"><table class="t"><tr><th>Kuadran</th><th>Rentang</th><th>Nilai yang positif</th></tr>
+    <tr><td>I</td><td>0°–90°</td><td>sin, cos, tan (semua)</td></tr>
+    <tr><td>II</td><td>90°–180°</td><td>sin</td></tr>
+    <tr><td>III</td><td>180°–270°</td><td>tan</td></tr>
+    <tr><td>IV</td><td>270°–360°</td><td>cos</td></tr></table></div>
+    <div class="f">sin(180° − θ) = sin θ &nbsp;·&nbsp; cos(180° − θ) = −cos θ</div>
+    <p>Contoh: cos 150° = −cos 30° = −√3/2.</p>
+  </div>
+
+  <h3>5. Identitas dasar</h3>
+  <div class="panel o">
+    <div class="f">sin²θ + cos²θ = 1 &nbsp;·&nbsp; tan θ = sin θ / cos θ</div>
+    <p>Jika sin θ = 3/5, maka cos²θ = 1 − 9/25 = 16/25, jadi cos θ = 4/5 (θ lancip).</p>
+  </div>
+
+  <h3>6. Aturan sinus dan kosinus</h3>
+  <div class="panel">
+    <p>Untuk segitiga sembarang ABC dengan sisi a, b, c di hadapan sudut A, B, C:</p>
+    <div class="f">Aturan sinus: a / sin A = b / sin B = c / sin C</div>
+    <div class="f">Aturan kosinus: a² = b² + c² − 2bc cos A</div>
+    <p>Pakai aturan sinus jika diketahui sepasang sisi dan sudut yang berhadapan. Pakai aturan kosinus jika diketahui dua sisi dan sudut apitnya, atau ketiga sisinya.</p>
+  </div>
+
+  <h3>7. Sudut elevasi</h3>
+  <div class="panel o">
+    <p>Sudut elevasi adalah sudut antara garis pandang ke atas dan garis horizontal. Jika jarak mendatar = d dan sudut elevasi = α, maka tinggi = d × tan α.</p>
+  </div>
+</section>
+
+<section id="latihan">
+  <h2>Latihan Soal: Usir Sang Leviathan</h2>
+  <div class="panel o">
+    <p><b>Cara bermain:</b> gerakkan Seamoth dengan joystick (atau tombol panah/WASD di komputer). Sentuh beacon yang menyala untuk menerima soal. Jawaban <b>benar</b> menembakkan pulsa EMP yang melukai Leviathan dan membuatnya pingsan sebentar. Jawaban <b>salah</b>, atau tertabrak Leviathan, mengurangi hull. Kalahkan Leviathan sebelum hull habis.</p>
+    <p style="color:var(--muted);font-size:.92rem">Untuk HP, putar ke mode landscape agar layar lebih luas.</p>
+  </div>
+  <div id="gw">
+    <div id="hud"><span>Hull</span><div id="hh"></div><div id="bw"><span>Reaper</span><div id="bb"><div id="bf"></div></div></div><span id="sc"></span></div>
+    <canvas id="cv" width="800" height="500"></canvas>
+    <div id="dock"><p>Geser joystick untuk berenang. Panah oranye menunjuk ke arah beacon.</p><div id="jb"><div id="jk"></div></div></div>
+  </div>
+</section>
+
+<section id="refleksi">
+  <h2>Refleksi</h2>
+  <div class="panel">
+    <label for="nama">Nama</label><input type="text" id="nama" autocomplete="name">
+    <label>Seberapa paham kamu tentang trigonometri sekarang?</label>
+    <div class="sc">
+      <label><input type="radio" name="p" value="1"> 1 – Belum paham</label><label><input type="radio" name="p" value="2"> 2</label><label><input type="radio" name="p" value="3"> 3</label><label><input type="radio" name="p" value="4"> 4</label><label><input type="radio" name="p" value="5"> 5 – Sangat paham</label>
+    </div>
+    <label for="r1">Bagian materi mana yang sudah kamu kuasai?</label><textarea id="r1"></textarea>
+    <label for="r2">Bagian mana yang masih sulit, dan apa penyebabnya?</label><textarea id="r2"></textarea>
+    <label for="r3">Apa langkah yang akan kamu lakukan agar lebih paham?</label><textarea id="r3"></textarea>
+    <label for="r4">Satu hal yang kamu pelajari dari remedial ini:</label><textarea id="r4"></textarea>
+    <p><button class="btn" id="unduh" type="button">Simpan refleksi (.txt)</button></p>
+  </div>
+</section>
+</main>
+<footer>Media pembelajaran interaktif Trigonometri · tema terinspirasi Subnautica</footer>
+
+<div id="m" role="dialog" aria-modal="true"><div id="mp"></div></div>
+
+<script>
+var Q=[
+{q:'Pada segitiga siku-siku, sisi depan θ = 3, sisi samping = 4, dan sisi miring = 5. Nilai sin θ adalah ...',o:['4/5','3/4','3/5','5/3','4/3'],a:2,e:'sin θ = depan / miring = 3/5.'},
+{q:'Pada segitiga siku-siku, sisi depan θ = 5 dan sisi samping = 12. Nilai tan θ adalah ...',o:['5/12','12/5','5/13','12/13','13/5'],a:0,e:'tan θ = depan / samping = 5/12.'},
+{q:'Nilai sin 30° adalah ...',o:['√3/2','√2/2','1','1/2','0'],a:3,e:'Dari tabel sudut istimewa, sin 30° = 1/2.'},
+{q:'Nilai cos 60° + sin 30° adalah ...',o:['0','1','1/2','√3','3/2'],a:1,e:'cos 60° = 1/2 dan sin 30° = 1/2, jumlahnya 1.'},
+{q:'Nilai sin 60° × cos 30° adalah ...',o:['1/2','√3/2','1','√3/4','3/4'],a:4,e:'(√3/2) × (√3/2) = 3/4.'},
+{q:'Sudut 135° jika diubah ke radian sama dengan ...',o:['π/4','2π/3','3π/4','5π/6','3π/2'],a:2,e:'135 × π/180 = 3π/4.'},
+{q:'Sudut θ memiliki sin θ positif dan cos θ negatif. Sudut θ berada di kuadran ...',o:['I','II','III','IV','tidak ada kuadran yang memenuhi'],a:1,e:'Hanya pada kuadran II sin positif sedangkan cos negatif.'},
+{q:'Jika sin θ = 3/5 dan θ sudut lancip, maka cos θ = ...',o:['4/5','3/4','5/4','5/3','1/5'],a:0,e:'cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25, sehingga cos θ = 4/5.'},
+{q:'Nilai cos 120° adalah ...',o:['1/2','√3/2','−√3/2','−1/2','−1'],a:3,e:'cos 120° = cos(180° − 60°) = −cos 60° = −1/2.'},
+{q:'Pada segitiga ABC, a = 10 cm, ∠A = 30°, dan ∠B = 45°. Panjang sisi b adalah ...',o:['5√2 cm','10 cm','5√3 cm','20 cm','10√2 cm'],a:4,e:'Aturan sinus: b = a · sin B / sin A = 10 · (√2/2) / (1/2) = 10√2.'},
+{q:'Pada segitiga ABC, b = 5 cm, c = 8 cm, dan ∠A = 60°. Panjang sisi a adalah ...',o:['5 cm','6 cm','7 cm','8 cm','9 cm'],a:2,e:'Aturan kosinus: a² = 25 + 64 − 2·5·8·(1/2) = 89 − 40 = 49, jadi a = 7.'},
+{q:'Seamoth berada 10 m dari dinding karang dan melihat puncaknya dengan sudut elevasi 60°. Tinggi dinding karang adalah ...',o:['10 m','10√3 m','10√2 m','20 m','5√3 m'],a:1,e:'Tinggi = 10 · tan 60° = 10√3 m.'}
+];
+var L='ABCDE',W=800,H=500,HP=8,S={run:false,asking:false,hull:5,boss:HP,ok:0,bad:0,t:0,fl:0,fc:''};
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),M=document.getElementById('m'),MP=document.getElementById('mp');
+var P,B,K,seg,queue,joy={x:0,y:0},keys={},bub=[],rocks=[];
+for(var i=0;i<40;i++)bub.push({x:Math.random()*W,y:Math.random()*H,s:.3+Math.random()*.8,r:1+Math.random()*2.5});
+for(i=0;i<9;i++)rocks.push({x:i*100+Math.random()*60,w:50+Math.random()*60,h:25+Math.random()*60});
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function hud(){document.getElementById('hh').innerHTML=[0,1,2,3,4].map(function(k){return '<i class="'+(k<S.hull?'on':'')+'"></i>'}).join('');document.getElementById('bf').style.width=S.boss/HP*100+'%';document.getElementById('sc').textContent=S.ok+' benar · '+S.bad+' salah'}
+function spawn(){do{K={x:60+Math.random()*(W-120),y:60+Math.random()*(H-160)}}while(Math.hypot(K.x-P.x,K.y-P.y)<220||Math.hypot(K.x-B.x,K.y-B.y)<160)}
+function reset(){S.hull=5;S.boss=HP;S.ok=0;S.bad=0;S.asking=false;P={x:110,y:H/2,a:0,inv:60};B={x:W-110,y:H/2,a:Math.PI,stun:90};seg=[];for(var k=0;k<12;k++)seg.push({x:B.x+(k+1)*20,y:B.y});queue=shuf(Q.map(function(_,k){return k}));spawn();hud()}
+function openM(h){MP.innerHTML=h;M.classList.add('on')}
+function closeM(){M.classList.remove('on')}
+function start(){reset();S.run=true;closeM()}
+function intro(){openM('<h2>Misi Dasar Laut</h2><p>Reaper Leviathan menguasai zona ini. Berenanglah dengan joystick, sentuh beacon, dan jawab soal trigonometri untuk melukainya. Kamu butuh '+HP+' jawaban benar.</p><button class="btn" id="go">Mulai</button>');document.getElementById('go').onclick=start}
+function ask(){
+  S.asking=true;var qi=queue[0],d=Q[qi],done=false;
+  openM('<p style="color:var(--muted);margin:0 0 6px">Beacon data · Leviathan butuh '+S.boss+' pukulan lagi</p><p style="font-size:1.1rem"><b>'+d.q+'</b></p>'+d.o.map(function(t,k){return '<button class="opt" data-k="'+k+'"><b>'+L[k]+'.</b><span>'+t+'</span></button>'}).join('')+'<div id="fb"></div>');
+  MP.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    if(done)return;done=true;var k=+b.dataset.k,ok=k==d.a;queue.shift();
+    if(ok){S.ok++;S.boss--;B.stun=170;S.fl=14;S.fc='rgba(47,224,207,.35)'}else{S.bad++;S.hull--;queue.push(qi);S.fl=14;S.fc='rgba(255,82,82,.35)'}
+    MP.querySelectorAll('.opt').forEach(function(o,n){o.disabled=true;if(n==d.a)o.classList.add('good');else if(n==k)o.classList.add('bad')});
+    var end=S.boss<=0||S.hull<=0;
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'Tepat! Pulsa EMP mengenai Leviathan.':'Belum tepat. Jawaban benar: '+L[d.a]+'. Hull rusak.')+'</b><br>'+d.e+'</div><p><button class="btn" id="nx">'+(end?'Lanjut':'Kembali berenang')+'</button></p>';
+    hud();var n=document.getElementById('nx');n.focus();
+    n.onclick=function(){if(S.boss<=0)fin(true);else if(S.hull<=0)fin(false);else{closeM();S.asking=false;P.inv=70;spawn()}};
+  }});
+}
+function fin(win){
+  S.run=false;var tot=S.ok+S.bad,acc=tot?Math.round(S.ok/tot*100):0;
+  var rk=acc>=90?'Master Alterra':acc>=70?'Penyelam Mahir':acc>=50?'Penjelajah Zona Aman':'Penyintas Pemula';
+  window.LASTSCORE=S.ok+' benar, '+S.bad+' salah, akurasi '+acc+'% ('+(win?'Leviathan kalah':'hull hancur')+')';
+  openM('<div style="text-align:center"><h2>'+(win?'Leviathan terusir!':'Hull hancur')+'</h2><p class="big">'+acc+'%</p><h3>'+rk+'</h3><p>'+S.ok+' jawaban benar, '+S.bad+' salah.'+(win?' Kamu selamat dan perairan kembali tenang.':' Pelajari materinya lagi, lalu coba selamatkan diri sekali lagi.')+'</p><button class="btn" id="re">Main lagi</button> <a class="btn alt" href="#refleksi" id="rf">Isi refleksi</a></div>');
+  document.getElementById('re').onclick=start;document.getElementById('rf').onclick=closeM;
+}
+/* input */
+var jb=document.getElementById('jb'),jk=document.getElementById('jk'),jid=null;
+function jm(e){var r=jb.getBoundingClientRect(),R=r.width/2,dx=e.clientX-r.left-R,dy=e.clientY-r.top-R,m=Math.min(Math.hypot(dx,dy),R*.7),a=Math.atan2(dy,dx);var kx=Math.cos(a)*m,ky=Math.sin(a)*m;jk.style.transform='translate('+kx+'px,'+ky+'px)';joy.x=kx/(R*.7);joy.y=ky/(R*.7)}
+jb.addEventListener('pointerdown',function(e){jid=e.pointerId;jb.setPointerCapture(e.pointerId);jm(e);e.preventDefault()});
+jb.addEventListener('pointermove',function(e){if(e.pointerId==jid)jm(e)});
+function jr(e){if(e.pointerId==jid){jid=null;joy.x=joy.y=0;jk.style.transform=''}}
+jb.addEventListener('pointerup',jr);jb.addEventListener('pointercancel',jr);
+addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=1;if(S.run&&e.key.indexOf('Arrow')==0)e.preventDefault()});
+addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0});
+/* update */
+function upd(dt){
+  var x=joy.x+(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),y=joy.y+(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0),m=Math.hypot(x,y);
+  if(m>1){x/=m;y/=m}
+  if(m>.1){P.a=Math.atan2(y,x)}
+  P.x=Math.max(16,Math.min(W-16,P.x+x*3.2*dt));P.y=Math.max(16,Math.min(H-16,P.y+y*3.2*dt));
+  if(P.inv>0)P.inv-=dt;
+  if(B.stun>0)B.stun-=dt;else{
+    var ta=Math.atan2(P.y-B.y,P.x-B.x),df=Math.atan2(Math.sin(ta-B.a),Math.cos(ta-B.a));
+    B.a+=df*.05*dt;var sp=1.25+(HP-S.boss)*.11;B.x+=Math.cos(B.a)*sp*dt;B.y+=Math.sin(B.a)*sp*dt;
+    B.x=Math.max(30,Math.min(W-30,B.x));B.y=Math.max(30,Math.min(H-30,B.y));
+  }
+  var pr=B;seg.forEach(function(s){var d=Math.hypot(pr.x-s.x,pr.y-s.y)||1,f=(d-20)/d;s.x+=(pr.x-s.x)*f;s.y+=(pr.y-s.y)*f;pr=s});
+  if(P.inv<=0&&B.stun<=0&&Math.hypot(P.x-B.x,P.y-B.y)<44){
+    S.hull--;hud();P.inv=100;S.fl=14;S.fc='rgba(255,82,82,.35)';var a=Math.atan2(B.y-P.y,B.x-P.x);B.stun=70;B.x=Math.max(30,Math.min(W-30,B.x+Math.cos(a)*150));B.y=Math.max(30,Math.min(H-30,B.y+Math.sin(a)*150));
+    if(S.hull<=0){S.asking=true;fin(false)}
+  }
+  if(S.run&&K&&Math.hypot(P.x-K.x,P.y-K.y)<30)ask();
+}
+/* draw */
+function draw(){
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f6577');g.addColorStop(1,'#020b12');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='rgba(120,255,240,.05)';for(var k=0;k<4;k++){cx.beginPath();cx.moveTo(80+k*210,0);cx.lineTo(150+k*210,0);cx.lineTo(40+k*210+Math.sin(S.t/90+k)*30,H);cx.lineTo(-60+k*210,H);cx.fill()}
+  rocks.forEach(function(r){cx.fillStyle='#04141d';cx.beginPath();cx.ellipse(r.x,H,r.w,r.h,0,Math.PI,0);cx.fill()});
+  cx.fillStyle='rgba(180,255,250,.25)';bub.forEach(function(b){b.y-=b.s;if(b.y<-5){b.y=H+5;b.x=Math.random()*W}cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()});
+  if(!P)return;
+  if(K&&S.run){var p=10+Math.sin(S.t/8)*3,gr=cx.createRadialGradient(K.x,K.y,2,K.x,K.y,36);gr.addColorStop(0,'rgba(47,224,207,.9)');gr.addColorStop(1,'rgba(47,224,207,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(K.x,K.y,36,0,7);cx.fill();cx.fillStyle='#2fe0cf';cx.beginPath();cx.arc(K.x,K.y,p,0,7);cx.fill();cx.fillStyle='#03111a';cx.font='bold 16px sans-serif';cx.textAlign='center';cx.fillText('?',K.x,K.y+6)}
+  for(k=seg.length-1;k>=0;k--){cx.fillStyle=B.stun>0?'#3d6f8f':(k%2?'#7a2e22':'#8c3626');cx.beginPath();cx.arc(seg[k].x,seg[k].y,Math.max(6,25-k*1.5),0,7);cx.fill()}
+  cx.save();cx.translate(B.x,B.y);cx.rotate(B.a);cx.fillStyle=B.stun>0?'#4b83a6':'#9a3b2a';cx.beginPath();cx.ellipse(0,0,38,27,0,0,7);cx.fill();
+  cx.strokeStyle='#d9c3a0';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(30,-10);cx.lineTo(52,-22);cx.moveTo(30,10);cx.lineTo(52,22);cx.moveTo(34,-3);cx.lineTo(56,-6);cx.moveTo(34,3);cx.lineTo(56,6);cx.stroke();
+  cx.fillStyle=B.stun>0?'#bfe8ff':'#ff6a2a';cx.beginPath();cx.arc(14,-12,5,0,7);cx.arc(14,12,5,0,7);cx.fill();cx.restore();
+  if(!(P.inv>0&&Math.floor(S.t/4)%2)){
+    cx.save();cx.translate(P.x,P.y);cx.rotate(P.a);cx.fillStyle='rgba(255,240,170,.12)';cx.beginPath();cx.moveTo(10,0);cx.lineTo(130,-48);cx.lineTo(130,48);cx.fill();
+    cx.fillStyle='#ffb02e';cx.beginPath();cx.ellipse(0,0,19,11,0,0,7);cx.fill();cx.fillStyle='#2fe0cf';cx.beginPath();cx.ellipse(5,-1,8,6,0,0,7);cx.fill();cx.fillStyle='#8a5a10';cx.fillRect(-24,-4,6,8);cx.restore();
+  }
+  if(K&&S.run&&Math.hypot(K.x-P.x,K.y-P.y)>130){var a=Math.atan2(K.y-P.y,K.x-P.x);cx.save();cx.translate(P.x+Math.cos(a)*46,P.y+Math.sin(a)*46);cx.rotate(a);cx.fillStyle='#ff8a2b';cx.beginPath();cx.moveTo(9,0);cx.lineTo(-6,-7);cx.lineTo(-6,7);cx.fill();cx.restore()}
+  if(S.fl>0){cx.fillStyle=S.fc;cx.fillRect(0,0,W,H);S.fl--}
+}
+var last=0;
+function loop(t){var dt=Math.min((t-last)/16.67,3)||1;last=t;S.t+=dt;if(S.run&&!S.asking)upd(dt);draw();requestAnimationFrame(loop)}
+/* refleksi */
+document.getElementById('unduh').onclick=function(){
+  var p=document.querySelector('input[name=p]:checked'),v=function(i){return document.getElementById(i).value};
+  var t='REFLEKSI PEMBELAJARAN TRIGONOMETRI\nNama: '+v('nama')+'\nHasil game: '+(window.LASTSCORE||'belum bermain')+'\nTingkat pemahaman (1-5): '+(p?p.value:'-')+'\n\nBagian yang dikuasai:\n'+v('r1')+'\n\nBagian yang masih sulit:\n'+v('r2')+'\n\nLangkah selanjutnya:\n'+v('r3')+'\n\nYang dipelajari:\n'+v('r4')+'\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='refleksi-trigonometri.txt';a.click();
+};
+reset();S.run=false;hud();intro();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
